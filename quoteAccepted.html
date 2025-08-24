@@ -90,6 +90,8 @@
       }
       .bg-gray {
         background-color: #ccc !important;
+        position: relative;
+        left: -12px;
       }
 
       .btn {
@@ -222,7 +224,15 @@
         </p>
 
         <!-- Quote Overview Section -->
-        <div style="margin: 30px 0; border: solid #ccc 1px; border-radius: 8px; padding: 20px; box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);">
+        <div
+          style="
+            margin: 30px 0;
+            border: solid #ccc 1px;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+          "
+        >
           <p style="font-weight: bold; margin-bottom: 8px">
             Your quote includes
           </p>
@@ -238,28 +248,40 @@
             <span>{{quote.totalDeliveryDays}} Days Delivery</span>
           </div>
 
-          <hr>
+          <hr />
 
-          <p style="font-weight: bold; margin-bottom: 8px; ">Milestones</p>
+          <p style="font-weight: bold; margin-bottom: 8px">Milestones</p>
 
           <!-- Milestones Timeline -->
-          <div style="border-left: 2px solid #ccc; padding-left: 5px; ">
-            <p style="padding-left: 16px;">{{#each quote.milestones}}</p>
+          <div style="border-left: 2px solid #ccc; padding-left: 5px">
+            <p style="padding-left: 16px">{{#each quote.milestones}}</p>
             <div style="position: relative; margin-bottom: 20px">
-            
-            <div class="milestones-bg">
-              <div class="milestone-dot bg-success">✓</div>
-            </div>
-            <!-- <div class="milestone-dot bg-gray"></div> -->
+              <div class="milestones-bg">
+                <div class="milestone-dot bg-success">✓</div>
+              </div>
+              <!-- <div class="milestone-dot bg-gray"></div> -->
 
-            <p style="margin: 0; font-size: 14px; padding-left: 16px;">
-              <strong>{{duration}} Days | ₦{{amount}} </strong><br />
-              <span style="color: #666">{{title}}</span>
-            </p>
+              <p style="margin: 0; font-size: 14px; padding-left: 16px">
+                <strong>{{duration}} Days | ₦{{amount}} </strong><br />
+                <span style="color: #666">{{title}}</span>
+              </p>
+            </div>
+            <p style="padding-left: 16px">{{/each}}</p>
           </div>
-            <p style="padding-left: 16px;">
-              {{/each}}
-            </p>
+
+          <div style="border-left: 2px solid #ccc; padding-left: 5px">
+            {{#each quote.milestones}}
+            <div style="position: relative; margin-bottom: 20px">
+              <div class="milestones-bg">
+                <div class="milestone-dot bg.gray"></div>
+              </div>
+
+              <p style="margin: 0; font-size: 14px; padding-left: 16px">
+                <strong>{{duration}} Days | ₦{{amount}}</strong><br />
+                <span style="color: #666">{{title}}</span>
+              </p>
+            </div>
+            {{/each}}
           </div>
         </div>
 
