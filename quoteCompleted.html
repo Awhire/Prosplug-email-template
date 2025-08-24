@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Completed - Congratulations!</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        font-size: 16px;
+      }
+      .main-wrapper {
+        max-width: 600px;
+        margin: 20px auto;
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      .header {
+        text-align: center;
+        padding-bottom: 20px;
+      }
+      .logo {
+        max-width: 150px;
+        margin: 0 auto;
+        display: block;
+      }
+      .banner {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        display: block;
+        margin-top: 10px;
+      }
+      .content {
+        color: #444;
+        line-height: 1.6;
+      }
+      .content .bold {
+        font-weight: bold;
+      }
+      .earnings-box {
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 6px;
+        margin-top: 20px;
+        font-size: 16px;
+        text-align: center;
+      }
+      .earnings-box span {
+        font-size: 20px;
+        font-weight: bold;
+        color: #ca0928;
+      }
+      .btn {
+        display: inline-block;
+        background-color: #ca0928;
+        color: #fff !important;
+        padding: 12px 24px;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-top: 30px;
+        font-weight: bold;
+      }
+      .footer-support {
+        font-size: 12px;
+        line-height: 20px;
+        margin-top: 30px;
+      }
+      .footer-support h3 {
+        font-size: 12px;
+      }
+      .footer-support a {
+        color: #ca0928;
+      }
+      .copywrite {
+        text-align: center;
+        color: gray;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-wrapper">
+      <div class="header">
+        <img src="https://mdbgo.io/khiz/email_template/images/logo-text.png" alt="Prosplug Logo" class="logo" />
+        <img src="https://mdbgo.io/khiz/email_template/images/banner.jpg" alt="Prosplug Banner" class="banner" />
+      </div>
+
+      <div class="content">
+        <p class="bold">Hi {{vendor.firstName}},</p>
+        <p>
+          🎉 Congratulations! {{client.firstName}} has marked the order as <span class="bold">Completed</span>.
+        </p>
+
+        <p>Thank you for delivering great work and creating value on Prosplug.</p>
+
+        <div class="earnings-box">
+          <p>Total Earnings for this Order:</p>
+          <span>₦{{order.total}}</span>
+        </div>
+
+        <p>You can now request your payout or keep building your profile by gathering more positive feedback!</p>
+
+        <div class="button-container" style="text-align: center;">
+          <a href="{{clientFeadback}}" class="btn">Request Client Feedback</a>
+        </div>
+
+        <p style="margin-top: 30px;">We’re proud to have you on board. Keep up the amazing work!</p>
+
+        <p>— The Prosplug Team</p>
+      </div>
+
+      <div class="footer-support">
+        <h3>Need Help?</h3>
+        <p>Visit our <a href="#">Help Center</a> or contact <a href="mailto:support@prosplug.com">support@prosplug.com</a>.</p>
+        <p class="copywrite">© 2025 Prosplug. All rights reserved.</p>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Payment Confirmation</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      font-size: 16px;
+    }
+
+    .main-wrapper {
+      max-width: 600px;
+      margin: 20px auto;
+      background-color: #ffffff;
+      padding: 30px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+    }
+
+    .header {
+      text-align: center;
+      padding-bottom: 20px;
+    }
+
+    .logo {
+      max-width: 150px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .banner {
+      width: 100%;
+      height: 130px;
+      display: block;
+      margin-top: 20px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .content {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-top: 25px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    /* Order card */
+    .order-card {
+      border: 1px solid #e5e5e5;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 15px;
+      background: #fafafa;
+    }
+
+    .order-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+    }
+
+    .order-label {
+      font-weight: 600;
+      color: #555;
+    }
+
+    .order-value {
+      color: #111;
+    }
+
+    .total-row {
+      border-top: 1px solid #ddd;
+      margin-top: 12px;
+      padding-top: 12px;
+      font-size: 17px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .button-container {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .btn {
+      background-color: #ca0928;
+      color: white !important;
+      padding: 12px 25px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    hr {
+      margin: 20px 0;
+      background-color: gray;
+      opacity: 40%;
+      height: 1px;
+      border: none;
+    }
+
+    .footer,
+      .footer-support,
+      .contact-block,
+      .contact-block .support {
+        font-size: 12px;
+        line-height: 20px;
+        margin-top: 30px;
+      }
+
+      .footer-support h3 {
+        font-size: 16px;
+      }
+
+      .footer.social {
+        text-align: start;
+      }
+
+      .footer a,
+      .footer-support a {
+        color: #ca0928;
+      }
+
+      .social-icons {
+        display: flex;
+        text-align: start;
+        margin: 15px 0;
+      }
+
+      .social-icons a {
+        /* display: inline-block; */
+        margin-right: 8px;
+      }
+
+      .support {
+        font-size: 12px;
+        opacity: 60%;
+      }
+
+      .copywrite {
+        text-align: center;
+        margin-top: 30px;
+      }
+
+    @media only screen and (max-width: 600px) {
+      .main-wrapper {
+        width: 95% !important;
+        padding: 10px !important;
+      }
+
+      .btn {
+        width: 60% !important;
+        padding: 16px !important;
+        font-size: 14px !important;
+      }
+
+      .content, p {
+        font-size: 14px;
+      }
+
+      .order-row {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-wrapper">
+    <div class="header">
+      <img
+        src="https://mdbgo.io/khiz/email_template/images/logo-text.png"
+        alt="Prosplug Logo"
+        class="logo"
+      />
+      <img
+        src="https://mdbgo.io/khiz/email_template/images/banner.jpg"
+        alt="Prosplug Banner"
+        class="banner"
+      />
+    </div>
+
+    <div class="container">
+      <div class="content">
+        <p>Hi <span class="capitalize">there</span>,</p>
+        <p>
+          We’re happy to let you know your payment has been successfully received. 
+          Your order is confirmed and currently being processed.
+        </p>
+
+        <h2 style="color: #ca0928;">Order Summary</h2>
+        <div class="order-card">
+          <div class="order-row">
+            <span class="order-label">Order Number:</span>
+            <span class="order-value">#123456</span>
+          </div>
+          <div class="order-row">
+            <span class="order-label">Date:</span>
+            <span class="order-value">April 28, 2025</span>
+          </div>
+          <div class="order-row">
+            <span class="order-label">Payment Method:</span>
+            <span class="order-value">Visa ending in 1234</span>
+          </div>
+          <div class="order-row total-row" style="color: #ca0928;">
+            <span>Total</span>
+            <span>$129.99</span>
+          </div>
+        </div>
+
+        <p>
+          You can view your receipt and track the progress of your order by clicking below:
+        </p>
+      </div>
+
+      <div class="button-container">
+        <a href="https://your-tracking-link.com" class="btn">View Order</a>
+      </div>
+
+      <hr />
+
+      <div class="footer social">
+          <p>Follow us on social media to stay updated:</p>
+          <div class="social-icons">
+            <a href="#"><img src="https://mdbgo.io/khiz/email_template/images/facebook.png" style="height: 22px; width: 22px" alt="Facebook" /></a>
+            <a href="#"><img src="https://mdbgo.io/khiz/email_template/images/twitter.png" style="height: 22px; width: 22px" alt="Twitter" /></a>
+            <a href="#"><img src="https://mdbgo.io/khiz/email_template/images/instagram.png" style="height: 22px; width: 22px" alt="Instagram" /></a>
+            <a href="#"><img src="https://mdbgo.io/khiz/email_template/images/linkedin.png" style="height: 23px; width: 25px" alt="LinkedIn" /></a>
+          </div>
+        </div>
+
+        <div class="footer-support">
+          <h3>Need Help?</h3>
+          <div class="support">
+            <p>
+              Our support team is here 24/7. Visit our
+              <a href="#">Help Center</a> or email
+              <a href="mailto:support@prosplug.com">support@prosplug.com</a>.
+            </p>
+
+            <p>
+              You’re receiving this email because you placed an order on Prosplug. See our
+              <a href="#">Privacy Policy</a> or <a href="#">unsubscribe</a>.
+            </p>
+            <p class="copywrite">© 2025 Prosplug. All rights reserved.</p>
+          </div>
+  </div>
+</body>
+</html>

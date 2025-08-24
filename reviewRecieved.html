@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>New Review Received</title>
+  <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: sans-serif, Arial;
+        background-color: #f4f4f4;
+        font-size: 16px;
+      }
+
+      .main-wrapper {
+        max-width: 600px;
+        margin: 0px auto;
+        background-color: #ffffff;
+        padding: 2px 30px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+      }
+
+      .header {
+        text-align: center;
+        padding-bottom: 20px;
+      }
+
+      .banner {
+        width: 100%;
+        height: 120px;
+        display: block;
+        margin-top: 10px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      .content {
+        font-size: 16px;
+        color: #444;
+        line-height: 1.5;
+      }
+
+      h2 {
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      /* Review Card */
+      .review-box {
+        background: #fafafa;
+        border-radius: 12px;
+        padding: 15px;
+        margin: 20px 0;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      }
+
+      .review-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .review-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #ff9aa2, #fbc2eb);
+        margin-right: 10px;
+      }
+
+      .review-avatar img {
+        width: 18px;
+        height: 18px;
+      }
+
+      .review-username {
+        font-weight: bold;
+        color: #c00a2a;
+      }
+
+      .stars {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 15px;
+      }
+
+      .star {
+        font-size: 26px;
+        color: #ccc; /* default empty */
+      }
+
+      .star.filled {
+        color: #f5b50a; /* yellow */
+      }
+
+      .review-rating {
+        color: #000;
+        font-size: 16px;
+        margin-top: 4px;
+      }
+
+      .review-text {
+        color: #666;
+        margin-top: 6px;
+      }
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #f28b82; /* fallback */
+        color: white;
+        font-weight: bold;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 12px;
+        position: relative;
+      }
+
+      .verified-badge {
+        position: absolute;
+        bottom: -2px;
+        right: -2px;
+        background: #007bff;
+        color: white;
+        border-radius: 50%;
+        font-size: 12px;
+        padding: 4px 8px;
+      }
+
+      .button-container {
+        text-align: center;
+        margin: 40px 0;
+      }
+
+      .btn {
+        background-color: #ca0928;
+        color: white !important;
+        padding: 12px 25px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+        white-space: nowrap;
+      }
+
+      hr {
+        margin: 20px 0;
+        background-color: gray;
+        opacity: 25%;
+        border: none;
+        height: 1px;
+      }
+
+        .footer,
+      .footer-support,
+      .contact-block,
+      .contact-block .support {
+        font-size: 12px;
+        line-height: 20px;
+        margin-top: 30px;
+      }
+
+      .footer-support h3 {
+        font-size: 16px;
+      }
+
+      .footer.social {
+        text-align: start;
+      }
+
+      .footer a,
+      .footer-support a {
+        color: #ca0928;
+      }
+
+      .social-icons {
+        display: flex;
+        text-align: start;
+        margin: 15px 0;
+      }
+
+      .social-icons a {
+        /* display: inline-block; */
+        margin-right: 8px;
+      }
+
+      .support {
+        font-size: 12px;
+        opacity: 60%;
+      }
+
+      .copywrite {
+        text-align: center;
+        margin-top: 30px;
+      }
+
+       @media only screen and (max-width: 600px) {
+        .main-wrapper {
+          width: 95% !important;
+          padding: 10px 0 !important;
+        }
+
+        .container {
+          padding: 0 15px;
+        }
+
+        .banner {
+          height: 100px;
+        }
+
+        .btn {
+          width: 60% !important;
+          padding: 16px !important;
+          font-size: 14px !important;
+        }
+
+        .content,
+        p {
+          font-size: 14px;
+        }
+
+        .social-icons img {
+          width: 28px;
+          height: 28px;
+        }
+      }
+  </style>
+</head>
+<body>
+  <div class="main-wrapper">
+    <div class="header">
+      <img src="https://mdbgo.io/khiz/email_template/images/banner.jpg" alt="Prosplug Banner" class="banner" />
+    </div>
+
+    <div class="container">
+      <div class="content">
+        <h2>Hi {{vendor.firstName}},</h2>
+        <p>You just received a <strong>new review</strong> on your service from <strong>{{reviewerName}}</strong>!</p>
+
+        <!-- Review Card -->
+        <div class="review-box">
+          <div class="review-header">
+            <div class="avatar">
+              KO
+              <span class="verified-badge">✔</span>
+            </div>
+            <span class="review-username">@{{reviewerName}}</span>
+          </div>
+          <div class="stars" id="stars"></div>
+          <div class="review-text">
+            "{{review.text}}"
+          </div>
+        </div>
+
+        <div class="button-container">
+          <a href="{{reviewLink}}" class="btn">View Review</a>
+        </div>
+
+        <p style="margin-top: 30px;">Keep delivering excellent work to earn more great feedback and grow your reputation.</p>
+
+        <p>Thank you,<br><strong>The Prosplug Team</strong></p>
+      </div>
+
+      <hr />
+
+      <div class="footer">
+        <p>Follow us on social media:</p>
+        <div class="social-icons">
+          <a href="#"><img src="https://mdbgo.io/khiz/email_template/images/facebook.png" style="height: 22px; width: 22px;" alt="Facebook" /></a>
+          <a href="#"><img src="https://mdbgo.io/khiz/email_template/images/twitter.png" style="height: 22px; width: 22px;" alt="Twitter" /></a>
+          <a href="#"><img src="https://mdbgo.io/khiz/email_template/images/instagram.png" style="height: 22px; width: 22px;" alt="Instagram" /></a>
+          <a href="#"><img src="https://mdbgo.io/khiz/email_template/images/linkedin.png" style="height: 23px; width: 25px;" alt="LinkedIn" /></a>
+        </div>
+      </div>
+
+      <div class="footer-support">
+        <h3>Need Help?</h3>
+        <p>Our support team is here for you 24/7. Visit our <a href="#">Help Center</a> or email <a href="mailto:support@prosplug.com">support@prosplug.com</a>.</p>
+        <p>You’re receiving this email because you signed up on Prosplug. For more, see our <a href="#">Privacy Policy</a> or <a href="#">unsubscribe</a>.</p>
+        <p class="copywrite">© 2025 Prosplug. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    // Dynamic star rating (set rating here)
+    const rating = 4; // change this value (1-5)
+    const maxStars = 5;
+    const starsContainer = document.getElementById("stars");
+
+    for (let i = 1; i <= maxStars; i++) {
+      const star = document.createElement("span");
+      star.classList.add("star");
+      star.innerHTML = "&#9733;"; // ★
+      if (i <= rating) {
+        star.classList.add("filled");
+      }
+      starsContainer.appendChild(star);
+    }
+  </script>
+  
+</body>
+</html>
